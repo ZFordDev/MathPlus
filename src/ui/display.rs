@@ -2,6 +2,8 @@ use crate::app::Calculator;
 use crate::logic::{format_result, format_value};
 use eframe::egui;
 
+pub(crate) const EXPRESSION_INPUT_ID: &str = "expression_input";
+
 pub fn render_display(calc: &mut Calculator, ctx: &egui::Context, ui: &mut egui::Ui) {
     let colors = calc.theme_mode.calculator_colors(ctx);
     let display_width = ui.available_width().min(480.0);
@@ -17,7 +19,7 @@ pub fn render_display(calc: &mut Calculator, ctx: &egui::Context, ui: &mut egui:
                     ui.add_space(10.0);
                     let response = ui.add(
                         egui::TextEdit::singleline(&mut calc.input)
-                            .id_salt("expression_input")
+                            .id(egui::Id::unique(EXPRESSION_INPUT_ID))
                             .font(egui::FontSelection::FontId(egui::FontId::new(
                                 22.0,
                                 egui::FontFamily::Monospace,
