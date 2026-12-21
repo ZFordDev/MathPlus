@@ -7,7 +7,7 @@ edition = "2024"
 
 [dependencies]
 egui = "0.37"
-eframe = "0.37"
+eframe = "0.38"
 meval = "0.2.0"
 image = "0.25"
 
